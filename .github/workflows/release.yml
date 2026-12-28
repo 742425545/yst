@@ -1,0 +1,19 @@
+name: release
+
+# 推 v* 标签时自动创建 GitHub Release（说明文件按标签名匹配 .github/release-notes/<tag>.md）
+# 安装包由本地 npm run dist 构建后，用 GitHub API 上传到 Release（见发版流程）
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: softprops/action-gh-release@v2
+        with:
+          body_path: .github/release-notes/${{ github.ref_name }}.md
