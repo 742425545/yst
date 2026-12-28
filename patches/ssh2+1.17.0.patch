@@ -1,0 +1,23 @@
+diff --git a/node_modules/ssh2/lib/utils.js b/node_modules/ssh2/lib/utils.js
+index d9ca6ae..69b1484 100644
+--- a/node_modules/ssh2/lib/utils.js
++++ b/node_modules/ssh2/lib/utils.js
+@@ -119,6 +119,18 @@ function onCHANNEL_CLOSE(self, recipient, channel, err, dead) {
+       channel.stderr.once('end', () => channel.stderr.emit('close'));
+     }
+   }
++
++  // YSTerm local patch（ssh2#1522/#1528 场景）：
++  // exec 通道无输出且无 data 消费者时，push(null) 后流停在 readable，
++  // 上面挂起的 once('end', doClose) 永远不触发 -> close 事件丢失，
++  // 调用方（exec 等待器）永久挂起。这里补一次 resume() 让缓冲排空、end/close 立即发出。
++  if (!channel.server
++      && channel.readable
++      && !channel._readableState.endEmitted
++      && channel.listenerCount('data') === 0
++      && channel.listenerCount('end') > 0) {
++    channel.resume();
++  }
+ }
+ 
+ class ChannelManager {
