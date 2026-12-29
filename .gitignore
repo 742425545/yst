@@ -1,0 +1,22 @@
+# 依赖（npm install 自行恢复）
+node_modules/
+
+# 构建产物
+out/
+release/
+*.tsbuildinfo
+
+# 运行时生成
+scripts/mock-sftp-root*/
+scripts/__pycache__/
+*.log
+
+# 编辑器 / 工具
+.idea/
+.vscode/
+.zcode/
+.playwright-mcp/
+
+# 操作系统噪音
+Thumbs.db
+.DS_Store

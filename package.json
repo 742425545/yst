@@ -1,0 +1,85 @@
+{
+  "name": "ysterm",
+  "version": "0.2.2",
+  "description": "YSTerm - 稳定好用的运维终端客户端（SSH 终端 + SFTP + 隧道 + 监控）",
+  "main": "out/main/index.js",
+  "author": "yst",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/742425545/yst.git"
+  },
+  "homepage": "https://github.com/742425545/yst#readme",
+  "bugs": "https://github.com/742425545/yst/issues",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.web.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.test.json",
+    "dist": "electron-vite build && electron-builder --win nsis && node scripts/check-release-integrity.mjs",
+    "postinstall": "patch-package"
+  },
+  "build": {
+    "appId": "com.yst.ysterm",
+    "productName": "YSTerm",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**",
+      "LICENSE",
+      "THIRD-PARTY-NOTICES.md"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "YSTerm",
+      "artifactName": "YSTerm-Setup-${version}.exe",
+      "runAfterFinish": false
+    },
+    "asar": true,
+    "npmRebuild": false,
+    "compression": "maximum"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/ssh2": "^1.15.6",
+    "@vicons/ionicons5": "^0.13.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/addon-search": "^0.16.0",
+    "@xterm/addon-web-links": "^0.12.0",
+    "@xterm/addon-webgl": "^0.19.0",
+    "@xterm/xterm": "^6.0.0",
+    "electron": "^45.3.3",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "naive-ui": "^2.45.3",
+    "patch-package": "^8.0.1",
+    "pinia": "^4.1.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0",
+    "vue": "^3.5.45",
+    "vue-tsc": "^3.3.14"
+  },
+  "dependencies": {
+    "cron-parser": "^4.9.0",
+    "ssh2": "^1.17.0",
+    "zmodem.js": "^0.1.10"
+  }
+}
